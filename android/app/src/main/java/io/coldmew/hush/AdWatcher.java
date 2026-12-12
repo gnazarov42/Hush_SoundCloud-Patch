@@ -20,7 +20,7 @@ import java.util.Map;
 public class AdWatcher extends NotificationListenerService {
     // Every Spotify ad carries a media ID of this form, whatever its title or language.
     static final String AD_ID = "spotify:ad:";
-    static final String KEY_CONTEXT = "com.spotify.music.extra.CONTEXT_URI";
+    static final String KEY_CONTEXT = "com.soundcloud.android.extra.CONTEXT_URI";
     static final String KEY_ADVERTISEMENT = "android.media.metadata.ADVERTISEMENT";
     // Fallback: the label Spotify shows on ads ("Advertisement", or "Advertisement • 1 of 3").
     private static final String[] AD_WORDS = {
@@ -122,9 +122,9 @@ public class AdWatcher extends NotificationListenerService {
     }
 
     // Spotify plays on another device (Spotify Connect or Cast: a speaker, TV or computer). Spotify
-    // says so in its playback state ("com.spotify.music.extra.ACTIVE_PLAYBACK_LOCAL" = false, measured
+    // says so in its playback state ("com.soundcloud.android.extra.ACTIVE_PLAYBACK_LOCAL" = false, measured
     // with Spotify 9.1.94); sometimes its session also has remote volume (volumeType=REMOTE).
-    static final String KEY_LOCAL = "com.spotify.music.extra.ACTIVE_PLAYBACK_LOCAL";
+    static final String KEY_LOCAL = "com.soundcloud.android.extra.ACTIVE_PLAYBACK_LOCAL";
 
     static boolean remote(MediaController c) {
         if (c == null) return false;
@@ -324,7 +324,7 @@ public class AdWatcher extends NotificationListenerService {
             String ctx = m.getString(KEY_CONTEXT);
             if (ctx != null && ctx.startsWith("spotify:")) lastContext = ctx;
             String id = m.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
-            if (!ad && (playing || starting) && id != null && id.startsWith("spotify:")) {
+            if (!ad && (playing || starting) && id != null) {
                 lastTrack = id;
                 if (ctx == null || !ctx.startsWith("spotify:")) lastContext = null;   // no source reported
             }

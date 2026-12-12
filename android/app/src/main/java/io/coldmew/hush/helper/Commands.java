@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 // and validated arguments) and Shizuku. Everything that is not a constant goes through arg() or
 // spotifyUri(), which only let package/component names and Spotify playlist/album URIs through.
 public final class Commands {
-    public static final String SPOTIFY = "com.spotify.music";
+    public static final String SPOTIFY = "com.soundcloud.android";
 
     // Spotify was the app in front and its screen was opened again (printed by STOP_READ_FRONT).
     public static final String OPENED = "@@hush-opened-spotify";
@@ -102,7 +102,7 @@ public final class Commands {
             // Spotify is stopped, so a skip waits until there is none. One line per connection.
             // System UI holds them too at times, but Android never kills it for this (persistent).
             case SPOTIFY_HOLDERS:
-                return "dumpsys activity providers 2>/dev/null | awk '/ContentProviderRecord/{p=index($0, \"com.spotify.music/\")>0} "
+                return "dumpsys activity providers 2>/dev/null | awk '/ContentProviderRecord/{p=index($0, \"com.soundcloud.android/\")>0} "
                         + "p && /->/ && index($0, \"com.google.android.projection.gearhead\")>0 && $0 ~ \" s[1-9][0-9]*/\" {print}'";
             // Silences Spotify's own playback (Android's PLAY_AUDIO app-op), wherever it is played:
             // the phone's volume does not reach Android Auto, which takes Spotify's audio directly.

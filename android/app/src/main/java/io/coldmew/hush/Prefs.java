@@ -49,7 +49,7 @@ final class Prefs {
     void checkCopies(boolean v) { sp.edit().putBoolean("check_copies", v).commit(); }
     int copiesChecked() { return sp.getInt("copies_checked", 0); }
     void copiesChecked(int version) { sp.edit().putInt("copies_checked", version).commit(); }
-    boolean updateCheck() { return sp.getBoolean("update_check", true); }
+    boolean updateCheck() { return sp.getBoolean("update_check", false); }
     void updateCheck(boolean v) { sp.edit().putBoolean("update_check", v).apply(); }
     String updateNotified() { return sp.getString("update_notified", ""); }
     void updateNotified(String v) { sp.edit().putString("update_notified", v).apply(); }

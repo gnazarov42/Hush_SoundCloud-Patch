@@ -3,7 +3,7 @@
     <string name="app_name">Hush</string>
     <string name="watcher_label">Hush ad watcher</string>
     <string name="back">Back</string>
-    <string name="version">Hush %1$s · for Spotify on this phone</string>
+    <string name="version">Hush %1$s · for SoundCloud on this phone</string>
 
     <!-- Status card -->
     <string name="status_off">Hush is off</string>
@@ -37,10 +37,10 @@
 
     <!-- Setup -->
     <string name="section_setup">Finish setup</string>
-    <string name="setup_spotify">Spotify</string>
-    <string name="setup_spotify_missing">Spotify isn\'t installed on this phone.</string>
+    <string name="setup_spotify">SoundCloud</string>
+    <string name="setup_spotify_missing">SoundCloud isn\'t installed on this phone.</string>
     <string name="setup_listener">Notification access</string>
-    <string name="setup_listener_desc">Lets Hush see when Spotify starts an ad. Hush doesn\'t read your notifications.</string>
+    <string name="setup_listener_desc">Lets Hush see when SoundCloud starts an ad. Hush doesn\'t read your notifications.</string>
     <string name="setup_restricted">Switch greyed out?</string>
     <string name="setup_restricted_desc">Android blocks it for apps installed outside the Play Store. Tap App info, then ⋮ at the top right, then Allow restricted settings. Then tap Allow above again.</string>
     <string name="action_app_info">App info</string>
@@ -65,25 +65,25 @@
     <string name="car_skip">Skip</string>
     <string name="car_mute">Mute</string>
     <string name="car_off">Do nothing</string>
-    <string name="car_desc_skip">Skip while Android Auto is connected, without switching apps on the phone. Hush waits until Android Auto is not reading from Spotify, so navigation keeps running. If Android Auto still restarts during a skip, choose Mute.</string>
+    <string name="car_desc_skip">Skip while Android Auto is connected, without switching apps on the phone. Hush waits until Android Auto is not reading from SoundCloud, so navigation keeps running. If Android Auto still restarts during a skip, choose Mute.</string>
     <string name="car_desc_mute">Mute ads while Android Auto is connected.</string>
     <string name="car_desc_off">Let ads play while Android Auto is connected.</string>
     <string name="setup_vpn">DNS filter permission</string>
-    <string name="setup_vpn_desc">Filters Spotify\'s traffic only. Other apps aren\'t affected.</string>
+    <string name="setup_vpn_desc">Filters SoundCloud\'s traffic only. Other apps aren\'t affected.</string>
     <string name="setup_shizuku">Shizuku</string>
     <string name="setup_shizuku_missing">Not installed. Needed to skip ads; without it, ads are muted.</string>
     <string name="setup_shizuku_stopped">Installed but not running. Open it and tap Start. Needed after every restart.</string>
     <string name="setup_shizuku_permission">Running. Allow Hush to use it.</string>
     <string name="setup_notifications">Notifications</string>
     <string name="setup_notifications_desc">Shows the status and a Turn off button.</string>
-    <string name="setup_spotify_bg">Spotify in the background</string>
-    <string name="setup_spotify_bg_desc">Spotify isn\'t allowed to run in the background (its battery setting), and Hush couldn\'t change that by itself. After a skip Spotify then plays without its notification and stops after a few minutes. Tap Fix.</string>
+    <string name="setup_spotify_bg">SoundCloud in the background</string>
+    <string name="setup_spotify_bg_desc">SoundCloud isn\'t allowed to run in the background (its battery setting), and Hush couldn\'t change that by itself. After a skip SoundCloud then plays without its notification and stops after a few minutes. Tap Fix.</string>
     <string name="action_fix">Fix</string>
     <string name="setup_battery">Unrestricted battery</string>
     <string name="setup_battery_desc">Keeps Hush working while the phone is locked.</string>
     <string name="setup_battery_desc_xiaomi">Keeps Hush working while the phone is locked. On the next screen pick No restrictions.</string>
-    <string name="setup_listener_desc_xiaomi">Lets Hush see when Spotify starts an ad. Hush doesn\'t read your notifications. Xiaomi shows a warning screen first: tick the box and tap OK when the countdown ends.</string>
-    <string name="test_needs_spotify">Play something in Spotify first, then test.</string>
+    <string name="setup_listener_desc_xiaomi">Lets Hush see when SoundCloud starts an ad. Hush doesn\'t read your notifications. Xiaomi shows a warning screen first: tick the box and tap OK when the countdown ends.</string>
+    <string name="test_needs_spotify">Play something in SoundCloud first, then test.</string>
     <string name="setup_xiaomi_autostart">Allow Autostart</string>
     <string name="setup_xiaomi_autostart_desc">Xiaomi stops Hush after a restart unless Autostart is on. Tap Open and switch Hush on in the list, once.</string>
     <string name="setup_usb_debugging">Turn on USB debugging</string>
@@ -97,7 +97,7 @@
 
     <!-- Shizuku setup -->
     <string name="sz_title">Set up Shizuku</string>
-    <string name="sz_intro">Hush needs Shizuku to restart Spotify when an ad starts. Shizuku is a free, open-source app that lets apps use the system tools Android normally keeps for computers. Setup takes about two minutes, once.</string>
+    <string name="sz_intro">Hush needs Shizuku to restart SoundCloud when an ad starts. Shizuku is a free, open-source app that lets apps use the system tools Android normally keeps for computers. Setup takes about two minutes, once.</string>
     <string name="sz_done">Shizuku is ready. Hush will now skip ads.</string>
     <string name="sz_step_done">Done</string>
     <string name="sz_install">1. Install Shizuku</string>
@@ -124,7 +124,7 @@
     <!-- Ad handling -->
     <string name="section_mode">When an ad plays</string>
     <string name="mode_skip">Skip</string>
-    <string name="mode_skip_desc">Restarts Spotify in the background to drop the ad break. Music is back in a few seconds.</string>
+    <string name="mode_skip_desc">Restarts SoundCloud in the background to drop the ad break. Music is back in a few seconds.</string>
     <string name="mode_mute">Mute</string>
     <string name="mode_mute_desc">Silences the ad and turns the sound back on when it ends. Works without any setup.</string>
     <string name="mode_off">Do nothing</string>
@@ -133,15 +133,15 @@
     <!-- Settings -->
     <string name="section_settings">Settings</string>
     <string name="opt_sleep">Sleep timer</string>
-    <string name="sleep_desc_off">Off. Use this instead of Spotify\'s timer, which is lost when an ad is skipped.</string>
-    <string name="sleep_desc_at">Pauses Spotify at %1$s (%2$s left)</string>
-    <string name="sleep_desc_eot">Pauses Spotify at the end of this song</string>
+    <string name="sleep_desc_off">Off. Use this instead of SoundCloud\'s timer, which is lost when an ad is skipped.</string>
+    <string name="sleep_desc_at">Pauses SoundCloud at %1$s (%2$s left)</string>
+    <string name="sleep_desc_eot">Pauses SoundCloud at the end of this song</string>
     <string name="sleep_minutes">%1$d minutes</string>
     <string name="sleep_hour">1 hour</string>
     <string name="sleep_eot">End of track</string>
     <string name="sleep_off">Turn off timer</string>
     <string name="sleep_custom">Custom…</string>
-    <string name="sleep_custom_title">Pause Spotify in</string>
+    <string name="sleep_custom_title">Pause SoundCloud in</string>
     <string name="sleep_custom_hours">h</string>
     <string name="sleep_custom_minutes">min</string>
     <string name="sleep_custom_seconds">s</string>
@@ -153,14 +153,14 @@
     <string name="sleep_span_h">%1$d h</string>
     <string name="sleep_span_hm">%1$d h %2$d min</string>
     <string name="opt_dns">Block ad servers</string>
-    <string name="opt_dns_desc">Stops video ads and ad-related freezes using a local DNS filter for Spotify only.</string>
+    <string name="opt_dns_desc">Stops video ads and ad-related freezes using a local DNS filter for SoundCloud only.</string>
     <string name="opt_rules">DNS rules</string>
     <string name="opt_rules_desc">View or edit the blocked domains.</string>
     <string name="opt_test">Test ad skip</string>
-    <string name="opt_test_desc">Restarts Spotify now and checks that your music comes back.</string>
+    <string name="opt_test_desc">Restarts SoundCloud now and checks that your music comes back.</string>
     <string name="state_on">On</string>
     <string name="state_off">Off</string>
-    <string name="test_started">Restarting Spotify…</string>
+    <string name="test_started">Restarting SoundCloud…</string>
     <string name="test_busy">A restart is already running.</string>
     <string name="test_needs_shizuku">Set up skipping first.</string>
 
@@ -188,9 +188,9 @@
         <item quantity="other">%1$d ad breaks skipped · %2$d muted</item>
     </plurals>
     <string name="notif_stop">Turn off</string>
-    <string name="alert_resume_title">Spotify didn\'t resume</string>
-    <string name="alert_resume_text">The ad was removed, but playback didn\'t restart. Tap to open Spotify.</string>
-    <string name="alert_resume_text_xiaomi">The ad was removed, but playback didn\'t restart. On Xiaomi phones, allow Autostart for Spotify and set its battery saver to No restrictions (Settings, Apps, Spotify). Tap to open Spotify.</string>
+    <string name="alert_resume_title">SoundCloud didn\'t resume</string>
+    <string name="alert_resume_text">The ad was removed, but playback didn\'t restart. Tap to open SoundCloud.</string>
+    <string name="alert_resume_text_xiaomi">The ad was removed, but playback didn\'t restart. On Xiaomi phones, allow Autostart for SoundCloud and set its battery saver to No restrictions (Settings, Apps, SoundCloud). Tap to open SoundCloud.</string>
 
     <string name="alert_shizuku_title">Shizuku isn\'t running</string>
     <string name="alert_setup_text">Skipping needs a one-time setup, about two minutes. Tap to start.</string>
@@ -213,8 +213,8 @@
     <string name="v_skip_shizuku">Skip (Shizuku)</string>
 
     <string name="hs_title">Set up skipping</string>
-    <string name="hs_intro">To skip an ad, Hush restarts Spotify. Android allows that only to tools you approve once through Wireless debugging. Hush pairs with it by itself: no other app and no computer needed, and nothing leaves this phone.</string>
-    <string name="hs_done">Skipping is ready. Hush restarts Spotify by itself when an ad starts.</string>
+    <string name="hs_intro">To skip an ad, Hush restarts SoundCloud. Android allows that only to tools you approve once through Wireless debugging. Hush pairs with it by itself: no other app and no computer needed, and nothing leaves this phone.</string>
+    <string name="hs_done">Skipping is ready. Hush restarts SoundCloud by itself when an ad starts.</string>
     <string name="hs_progress">Step %1$d of %2$d</string>
     <string name="hs_progress_done">All done</string>
     <string name="hs_dev">Turn on Developer options</string>
@@ -239,7 +239,7 @@
     <string name="hs_ready_desc_off">Turn on Wireless debugging; Hush then starts by itself.</string>
     <string name="hs_ready_desc_done">Ready. Nothing else to install.</string>
     <string name="hs_ready_action">Start</string>
-    <string name="hs_note">Pairing gives Hush\'s helper only the few actions it needs (restart Spotify, keep it audible, bring back your app). You can remove Hush under Paired devices in Wireless debugging at any time.</string>
+    <string name="hs_note">Pairing gives Hush\'s helper only the few actions it needs (restart SoundCloud, keep it audible, bring back your app). You can remove Hush under Paired devices in Wireless debugging at any time.</string>
     <string name="hs_use_shizuku">Use Shizuku instead</string>
     <string name="hs_root">Rooted phone?</string>
     <string name="hs_root_desc">Hush can start its helper with root instead: no pairing, no Wi-Fi, and nothing to redo after a restart. Your root app asks once.</string>

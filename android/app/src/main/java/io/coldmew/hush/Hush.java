@@ -18,7 +18,7 @@ import android.service.notification.NotificationListenerService;
 // turning it off stops the filter, disarms the watcher and restores any volume Hush muted.
 final class Hush {
     static final String TAG = "Hush";
-    static final String SPOTIFY = "com.spotify.music";
+    static final String SPOTIFY = "com.soundcloud.android";
     static final String CH_STATUS = "status", CH_ALERT = "alert", CH_PAIR = "pair";
     static final int NOTIF_STATUS = 1, NOTIF_ALERT = 2, NOTIF_SHIZUKU = 3, NOTIF_HELPER = 4;
     static final String ACTION_OFF = "io.coldmew.hush.TURN_OFF", ACTION_RESUME = "io.coldmew.hush.RESUME";

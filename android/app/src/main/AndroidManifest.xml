@@ -20,7 +20,7 @@
         tools:ignore="ProtectedPermissions" />
 
     <queries>
-        <package android:name="com.spotify.music" />
+        <package android:name="com.soundcloud.android" />
         <package android:name="moe.shizuku.privileged.api" />
         <!-- Root managers (see Root): only to offer "Use root" on rooted phones. -->
         <package android:name="com.topjohnwu.magisk" />

@@ -10,18 +10,18 @@ import org.junit.Test;
 // Nothing that reaches the adb-level shell may carry shell syntax, and the command lines must stay
 // exactly the ones measured in 1.0.3 (the helper and Shizuku both run these).
 public class CommandsTest {
-    private static final String SPOTIFY_MAIN = "com.spotify.music/.MainActivity";
-    private static final String ALLOW = "cmd appops set 'com.spotify.music' CONTROL_AUDIO allow 2>/dev/null; "
-            + "cmd appops set 'com.spotify.music' CONTROL_AUDIO_PARTIAL allow 2>/dev/null; "
-            + "cmd appops set 'com.spotify.music' TAKE_AUDIO_FOCUS allow 2>/dev/null";
-    private static final String OPEN = "am start -n 'com.spotify.music/.MainActivity' >/dev/null 2>&1";
+    private static final String SPOTIFY_MAIN = "com.soundcloud.android/.MainActivity";
+    private static final String ALLOW = "cmd appops set 'com.soundcloud.android' CONTROL_AUDIO allow 2>/dev/null; "
+            + "cmd appops set 'com.soundcloud.android' CONTROL_AUDIO_PARTIAL allow 2>/dev/null; "
+            + "cmd appops set 'com.soundcloud.android' TAKE_AUDIO_FOCUS allow 2>/dev/null";
+    private static final String OPEN = "am start -n 'com.soundcloud.android/.MainActivity' >/dev/null 2>&1";
     // Removed and added again: Android grants the playback-service right only for a new entry.
-    private static final String ALLOWLIST = "cmd deviceidle tempwhitelist -r 'com.spotify.music' >/dev/null 2>&1; "
-            + "cmd deviceidle tempwhitelist -d 30000 'com.spotify.music' >/dev/null 2>&1";
-    private static final String STOP = "am force-stop 'com.spotify.music'";
+    private static final String ALLOWLIST = "cmd deviceidle tempwhitelist -r 'com.soundcloud.android' >/dev/null 2>&1; "
+            + "cmd deviceidle tempwhitelist -d 30000 'com.soundcloud.android' >/dev/null 2>&1";
+    private static final String STOP = "am force-stop 'com.soundcloud.android'";
 
     @Test public void quotesSafeNames() {
-        assertEquals("'com.spotify.music'", Commands.arg("com.spotify.music"));
+        assertEquals("'com.soundcloud.android'", Commands.arg("com.soundcloud.android"));
         assertEquals("'com.example/.Main$Inner'", Commands.arg("com.example/.Main$Inner"));
     }
 
@@ -40,7 +40,7 @@ public class CommandsTest {
 
     @Test public void skipCommandsMatch103() {
         assertEquals("R=$(dumpsys activity recents | sed -n '/Recent #0/,/Recent #1/p' | head -40); echo \"$R\"; "
-                + STOP + "; case \"$R\" in *=com.spotify.music/*) " + OPEN + "; echo @@hush-opened-spotify;; esac; " + ALLOWLIST,
+                + STOP + "; case \"$R\" in *=com.soundcloud.android/*) " + OPEN + "; echo @@hush-opened-spotify;; esac; " + ALLOWLIST,
                 Commands.build(Commands.STOP_READ_FRONT, SPOTIFY_MAIN));
         assertEquals(ALLOW, Commands.build(Commands.ALLOW_AUDIO, null));
         assertEquals(ALLOWLIST + "; " + OPEN + "; " + ALLOW, Commands.build(Commands.OPEN_AND_ALLOW, SPOTIFY_MAIN));
@@ -53,7 +53,7 @@ public class CommandsTest {
     }
 
     @Test public void audioAndRestoreCommandsMatch103() {
-        String unfreeze = "am unfreeze --sticky 'com.spotify.music' >/dev/null 2>&1";
+        String unfreeze = "am unfreeze --sticky 'com.soundcloud.android' >/dev/null 2>&1";
         assertEquals(unfreeze, Commands.build(Commands.UNFREEZE, null));
         assertEquals(ALLOW + "; " + unfreeze, Commands.build(Commands.ALLOW_AND_UNFREEZE, null));
         // Issue #13: never "default" (Android 17 treats it as denied and Spotify stays silent); the
@@ -64,13 +64,13 @@ public class CommandsTest {
             if (want.length() > 0) want.append("; ");
             want.append("m=$(cmd appops get '").append(BuildConfig.APPLICATION_ID).append("' ").append(op)
                     .append(" 2>/dev/null | sed -n -e 's/^Default mode: \\([a-z]*\\).*/\\1/p' -e 's/^").append(op)
-                    .append(": \\([a-z]*\\).*/\\1/p' | head -n 1); case \"$m\" in allow|foreground) cmd appops set 'com.spotify.music' ")
+                    .append(": \\([a-z]*\\).*/\\1/p' | head -n 1); case \"$m\" in allow|foreground) cmd appops set 'com.soundcloud.android' ")
                     .append(op).append(" \"$m\" 2>/dev/null;; esac");
         }
         assertEquals(want.toString(), reset);
         assertFalse(reset.contains(" default"));
-        assertEquals("am isfrozen 'com.spotify.music' 2>/dev/null", Commands.build(Commands.IS_FROZEN, null));
-        assertEquals("am start -a android.intent.action.VIEW -p 'com.spotify.music' -d 'spotify:album:x1:play' >/dev/null 2>&1",
+        assertEquals("am isfrozen 'com.soundcloud.android' 2>/dev/null", Commands.build(Commands.IS_FROZEN, null));
+        assertEquals("am start -a android.intent.action.VIEW -p 'com.soundcloud.android' -d 'spotify:album:x1:play' >/dev/null 2>&1",
                 Commands.build(Commands.OPEN_URI, "spotify:album:x1"));
         assertEquals("am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1",
                 Commands.build(Commands.HOME, null));
@@ -88,8 +88,8 @@ public class CommandsTest {
 
     // Muting Spotify (Android Auto) touches only Spotify's PLAY_AUDIO, whatever the argument.
     @Test public void spotifyMuteCommandsAreFixed() {
-        assertEquals("appops set 'com.spotify.music' PLAY_AUDIO ignore", Commands.build(Commands.MUTE_SPOTIFY, null));
-        assertEquals("appops set 'com.spotify.music' PLAY_AUDIO allow", Commands.build(Commands.UNMUTE_SPOTIFY, "x; reboot"));
+        assertEquals("appops set 'com.soundcloud.android' PLAY_AUDIO ignore", Commands.build(Commands.MUTE_SPOTIFY, null));
+        assertEquals("appops set 'com.soundcloud.android' PLAY_AUDIO allow", Commands.build(Commands.UNMUTE_SPOTIFY, "x; reboot"));
     }
 
     @Test public void spotifyHoldersOnlyReads() {
@@ -100,31 +100,31 @@ public class CommandsTest {
 
     @Test public void mutedStateIsOneCall() {
         String c = Commands.build(Commands.MUTED_STATE, null);
-        assertTrue(c.startsWith("P=$(pidof 'com.spotify.music' | cut -d' ' -f1); [ -n \"$P\" ] && dumpsys audio"));
+        assertTrue(c.startsWith("P=$(pidof 'com.soundcloud.android' | cut -d' ' -f1); [ -n \"$P\" ] && dumpsys audio"));
         assertTrue(c.endsWith("| grep 'state:started' | grep -oE 'mutedState:[a-z_]+' | head -1"));
     }
 
     // Read-only checks of Spotify's state, and the one setting Fix changes: arguments are ignored.
     @Test public void spotifyServiceAndBackgroundCommandsAreFixed() {
-        assertEquals("dumpsys activity services 'com.spotify.music' | grep -c 'isForeground=true'",
+        assertEquals("dumpsys activity services 'com.soundcloud.android' | grep -c 'isForeground=true'",
                 Commands.build(Commands.SPOTIFY_FGS, "x; reboot"));
-        assertEquals("appops get 'com.spotify.music' RUN_ANY_IN_BACKGROUND", Commands.build(Commands.SPOTIFY_BG_STATE, "x; reboot"));
-        assertEquals("appops set 'com.spotify.music' RUN_ANY_IN_BACKGROUND allow", Commands.build(Commands.SPOTIFY_BG_ALLOW, "x; reboot"));
+        assertEquals("appops get 'com.soundcloud.android' RUN_ANY_IN_BACKGROUND", Commands.build(Commands.SPOTIFY_BG_STATE, "x; reboot"));
+        assertEquals("appops set 'com.soundcloud.android' RUN_ANY_IN_BACKGROUND allow", Commands.build(Commands.SPOTIFY_BG_ALLOW, "x; reboot"));
     }
 
     // Read-only, Spotify's main process only (not its web view or other processes).
     @Test public void spotifyExitIsFixed() {
-        assertEquals("dumpsys activity exit-info 'com.spotify.music' | grep -m1 'process=com.spotify.music '",
+        assertEquals("dumpsys activity exit-info 'com.soundcloud.android' | grep -m1 'process=com.soundcloud.android '",
                 Commands.build(Commands.SPOTIFY_EXIT, "x; reboot"));
     }
 
     // Real exit-info lines: only a crash or a kill counts, never a stop.
     @Test public void spotifyCrashed() {
-        assertTrue(Skipper.crashed("          process=com.spotify.music reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6"));
-        assertTrue(Skipper.crashed("          process=com.spotify.music reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0"));
-        assertTrue(Skipper.crashed("          process=com.spotify.music reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0"));
-        assertFalse(Skipper.crashed("          process=com.spotify.music reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0"));
-        assertFalse(Skipper.crashed("          process=com.spotify.music reason=10 (USER REQUESTED) subreason=22 (REMOVE TASK) status=0"));
+        assertTrue(Skipper.crashed("          process=com.soundcloud.android reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6"));
+        assertTrue(Skipper.crashed("          process=com.soundcloud.android reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0"));
+        assertTrue(Skipper.crashed("          process=com.soundcloud.android reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0"));
+        assertFalse(Skipper.crashed("          process=com.soundcloud.android reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0"));
+        assertFalse(Skipper.crashed("          process=com.soundcloud.android reason=10 (USER REQUESTED) subreason=22 (REMOVE TASK) status=0"));
         assertFalse(Skipper.crashed(""));
         assertFalse(Skipper.crashed(null));
     }
@@ -148,8 +148,8 @@ public class CommandsTest {
     // Xiaomi's Autostart switch: set and read for one quoted package only (the helper allows only
     // Hush and Spotify, see Actions).
     @Test public void miuiAutostartCommands() {
-        assertEquals("appops set 'com.spotify.music' 10008 allow 2>&1; appops get 'com.spotify.music' 10008 2>&1",
-                Commands.build(Commands.MIUI_AUTOSTART, "com.spotify.music"));
+        assertEquals("appops set 'com.soundcloud.android' 10008 allow 2>&1; appops get 'com.soundcloud.android' 10008 2>&1",
+                Commands.build(Commands.MIUI_AUTOSTART, "com.soundcloud.android"));
         assertEquals("appops get 'io.coldmew.hush' 10008 2>&1", Commands.build(Commands.MIUI_AUTOSTART_STATE, "io.coldmew.hush"));
     }
 
@@ -157,7 +157,7 @@ public class CommandsTest {
     @Test public void spotifyHere() {
         String cmd = Commands.build(Commands.SPOTIFY_HERE, null);
         assertEquals(cmd, Commands.build(Commands.SPOTIFY_HERE, "$(reboot)"));
-        assertTrue(cmd.contains("cmd package list packages -U 'com.spotify.music'"));
+        assertTrue(cmd.contains("cmd package list packages -U 'com.soundcloud.android'"));
         assertTrue(cmd.endsWith("grep -c 'state:started'"));
     }
 

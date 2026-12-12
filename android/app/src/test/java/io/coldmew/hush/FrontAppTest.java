@@ -16,10 +16,10 @@ public class FrontAppTest {
     }
 
     @Test public void spotifyInFront() {
-        assertEquals("com.spotify.music", Skipper.frontPackage(
-                "* Recent #0: Task{3eb97aa #207 type=standard A=10415:com.spotify.music}\n"
+        assertEquals("com.soundcloud.android", Skipper.frontPackage(
+                "* Recent #0: Task{3eb97aa #207 type=standard A=10415:com.soundcloud.android}\n"
                 + "  intent={act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 "
-                + "cmp=com.spotify.music/.MainActivity}\n  realActivity=com.spotify.music/.MainActivity\n"));
+                + "cmp=com.soundcloud.android/.MainActivity}\n  realActivity=com.soundcloud.android/.MainActivity\n"));
     }
 
     @Test public void affinityIsNotAPackage() {   // "A=" is a task affinity, not the app
@@ -30,7 +30,7 @@ public class FrontAppTest {
 
     // What Hush's helper returns when it reads the task list directly (see helper/Actions).
     @Test public void helperDirectRead() {
-        assertEquals("com.spotify.music", Skipper.frontPackage("realActivity=com.spotify.music/.SpotifyMainActivity\n@@hush-opened-spotify"));
+        assertEquals("com.soundcloud.android", Skipper.frontPackage("realActivity=com.soundcloud.android/.SpotifyMainActivity\n@@hush-opened-spotify"));
         assertEquals("com.google.android.apps.nexuslauncher",
                 Skipper.frontPackage("realActivity=com.google.android.apps.nexuslauncher/.NexusLauncherActivity"));
     }
