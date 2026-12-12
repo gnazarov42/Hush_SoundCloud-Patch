@@ -41,6 +41,8 @@ final class Skipper {
     // Only the skip thread uses these (see busy): when music started, and the timeline of the
     // current skip ("session 0.6 s, ready 2.9 s, playing 3.3 s") for the activity log.
     private static long playingAt;
+    // The song that finished right before this ad (null for a test skip).
+    private static String finished;
     private static final StringBuilder steps = new StringBuilder();
     // Set by keepAudible: a note when Spotify plays without its playback service (see checkService).
     private static String serviceNote = "";
@@ -75,6 +77,7 @@ final class Skipper {
         long t0 = SystemClock.elapsedRealtime();
         steps.setLength(0);
         serviceNote = "";
+        finished = test ? null : AdWatcher.lastTrack;
         Prefs prefs = new Prefs(c);
         Hush.unmuteIfNeeded(c);   // in case the mute fallback was active
         String context = AdWatcher.lastContext;   // the playlist/album to come back to
@@ -149,7 +152,14 @@ final class Skipper {
             } else {
                 Shell.run(Commands.RESTART, spotifyActivity);
             }
-            MediaController mc = waitSession(c, old, viaButton ? 3000 : 8000);
+            MediaController mc = waitSession(c, old, viaButton ? 3000 : 1500);
+            // SoundCloud has no media session until something starts playback. Its screen is open
+            // by now, so send PLAY to it again until the session appears.
+            for (int n = 0; !viaButton && mc == null && button != null && n < 4; n++) {
+                pressPlay(c, button);
+                Shell.run(Commands.START_ALLOW);
+                mc = waitSession(c, old, 2000);
+            }
             log(t0, "attempt " + attempt + (viaButton ? " (button)" : "") + " session=" + (mc != null));
             step(t0, (attempt == 1 ? "" : "retry ") + (mc != null ? "session" : "no session") + (viaButton ? " (button)" : ""));
             if (mc == null) { r = Result.NO_SESSION; continue; }
@@ -237,7 +247,7 @@ final class Skipper {
         if (BuildConfig.DEBUG && debugError) { debugError = false; step(t0, "error (test)"); return Result.ERROR; }
         long start = SystemClock.elapsedRealtime(), nextKick = 0, playingSince = 0, goneSince = 0, errorSince = 0;
         int kicks = 0, lastState = -1;
-        boolean hadSession = false;
+        boolean hadSession = false, movedOn = false;
         while (SystemClock.elapsedRealtime() - start < timeout) {
             long now = SystemClock.elapsedRealtime();
             MediaController mc = latest(c, old);
@@ -258,6 +268,20 @@ final class Skipper {
                     step(t0, "error" + (msg == null || msg.length() == 0 ? "" : " \"" + clip(msg.toString()) + "\""));
                 } else if (now - errorSince >= 3000) return Result.ERROR;
             } else errorSince = 0;
+            // SoundCloud comes back on the finished song, at its very end, where PLAY does nothing:
+            // go on to the next one.
+            if (!movedOn && atEnd(mc, ps)) {
+                movedOn = true;
+                step(t0, "next track");
+                mc.getTransportControls().skipToNext();
+                mc.getTransportControls().play();
+                kicks = 1;
+                nextKick = now + 2000;
+                playingSince = 0;
+                lastState = -1;
+                sleep(500);
+                continue;
+            }
             if (st == PlaybackState.STATE_PLAYING) {
                 if (AdWatcher.isAd(mc)) return Result.AD;
                 if (playingSince == 0) { playingSince = now; step(t0, "playing"); }
@@ -280,6 +304,14 @@ final class Skipper {
             sleep(100);
         }
         return Result.NOT_PLAYING;
+    }
+
+    private static boolean atEnd(MediaController mc, PlaybackState ps) {
+        MediaMetadata m = mc == null ? null : mc.getMetadata();
+        if (m == null || ps == null || finished == null) return false;
+        long length = m.getLong(MediaMetadata.METADATA_KEY_DURATION);
+        return length > 0 && ps.getPosition() >= length - 3000
+                && finished.equals(m.getString(MediaMetadata.METADATA_KEY_MEDIA_ID));
     }
 
     private static final long PROVIDER_WAIT_MS = 3000;
