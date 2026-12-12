@@ -37,6 +37,11 @@ final class Trace {
 
     private Trace() {}
 
+    // Extras can hold the media app's own classes, which cannot be loaded in this process.
+    private static Object value(Bundle b, String k) {
+        try { return b.get(k); } catch (RuntimeException e) { return "(unreadable)"; }
+    }
+
     @SuppressLint("WrongConstant")   // Spotify-specific metadata keys
     static synchronized void log(Context c, MediaController mc) {
         StringBuilder b = new StringBuilder();
@@ -55,13 +60,13 @@ final class Trace {
             }
         }
         Bundle ex = mc.getExtras();
-        if (ex != null) for (String k : ex.keySet()) b.append(" ex:").append(k).append('=').append(ex.get(k));
+        if (ex != null) for (String k : ex.keySet()) b.append(" ex:").append(k).append('=').append(value(ex, k));
         PlaybackState ps = mc.getPlaybackState();
         if (ps != null) {
             b.append("| state=").append(ps.getState()).append(" actions=").append(ps.getActions());
             for (PlaybackState.CustomAction a : ps.getCustomActions()) b.append(" [").append(a.getName()).append(']');
             Bundle x = ps.getExtras();
-            if (x != null) for (String k : x.keySet()) b.append(" x:").append(k).append('=').append(x.get(k));
+            if (x != null) for (String k : x.keySet()) b.append(" x:").append(k).append('=').append(value(x, k));
         }
         String s = b.toString();
         if (s.equals(last)) return;
